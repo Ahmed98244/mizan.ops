@@ -1,0 +1,14 @@
+:host { display: block; }
+
+.bg-fx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+.glow { position: absolute; border-radius: 50%; filter: blur(120px); opacity: var(--glow-opacity); transition: background-color 0.4s; }
+.g1 { width: 620px; height: 620px; top: -220px; right: -120px; background: var(--glow1); animation: float 14s ease-in-out infinite; }
+.g2 { width: 560px; height: 560px; top: 120px; left: -200px; background: var(--glow2); animation: float 18s ease-in-out infinite reverse; }
+
+@keyframes float { 50% { transform: translate(40px, 60px); } }

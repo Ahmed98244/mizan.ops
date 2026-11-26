@@ -1,0 +1,79 @@
+@let d = t().demo;
+<section id="demo">
+  <div class="wrap">
+    <div class="cta" appReveal>
+      <div class="copy">
+        <span class="eyebrow">{{ d.eyebrow }}</span>
+        <h2>{{ d.titleLine1 }}<br />{{ d.titleLine2 }}</h2>
+        <p>{{ d.text }}</p>
+      </div>
+
+      @if (status() === 'sent') {
+        <div class="panel success" role="status">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>
+          <h3>{{ d.successTitle }}</h3>
+          <p>{{ d.successText }}</p>
+          <button type="button" class="btn btn-ghost" (click)="status.set('idle')">{{ d.again }}</button>
+        </div>
+      } @else {
+        <form class="panel" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="two">
+            <div class="field">
+              <label for="fullName" class="sr-only">{{ d.fields.fullName }}</label>
+              <input id="fullName" formControlName="fullName" [placeholder]="d.fields.fullName" autocomplete="name"
+                [class.invalid]="showError('fullName')" />
+              @if (showError('fullName')) {
+                <small class="err">{{ d.errors.fullName }}</small>
+              }
+            </div>
+            <div class="field">
+              <label for="jobTitle" class="sr-only">{{ d.fields.jobTitle }}</label>
+              <input id="jobTitle" formControlName="jobTitle" [placeholder]="d.fields.jobTitle" autocomplete="organization-title" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email" class="sr-only">{{ d.fields.email }}</label>
+            <input id="email" type="email" dir="ltr" formControlName="email" [placeholder]="d.emailPlaceholder" autocomplete="email"
+              [class.invalid]="showError('email')" />
+            @if (showError('email')) {
+              <small class="err">{{ d.errors.email }}</small>
+            }
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="company" class="sr-only">{{ d.fields.company }}</label>
+              <input id="company" formControlName="company" [placeholder]="d.fields.company" autocomplete="organization"
+                [class.invalid]="showError('company')" />
+              @if (showError('company')) {
+                <small class="err">{{ d.errors.company }}</small>
+              }
+            </div>
+            <div class="field">
+              <label for="sector" class="sr-only">{{ d.fields.sector }}</label>
+              <select id="sector" formControlName="sector" [class.placeholder]="!form.controls.sector.value">
+                <option value="">{{ d.fields.sector }}</option>
+                @for (label of d.sectors; track $index) {
+                  <option [value]="sectorValues[$index]">{{ label }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (status() === 'error') {
+            <p class="err" role="alert">{{ errorKind() === 'rateLimit' ? d.errorRateLimit : d.errorGeneric }}</p>
+          }
+
+          <button type="submit" class="btn btn-primary" [disabled]="status() === 'sending'">
+            @if (status() === 'sending') {
+              {{ d.sending }}
+            } @else {
+              {{ d.submit }} <i class="ti ti-arrow-left dir-icon" aria-hidden="true"></i>
+            }
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

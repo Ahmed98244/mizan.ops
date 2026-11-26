@@ -1,0 +1,21 @@
+@let s = t().sectors;
+<section id="sectors">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ s.eyebrow }}</span>
+      <h2>{{ s.title }}</h2>
+    </div>
+
+    <div class="grid">
+      @for (sector of s.items; track $index; let i = $index) {
+        <div class="sector" appReveal [revealDelay]="(i % 3) * 80">
+          <i class="ti {{ icons[i] }}" aria-hidden="true"></i>
+          <div>
+            <h3>{{ sector.title }}</h3>
+            <p>{{ sector.text }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

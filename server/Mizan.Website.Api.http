@@ -1,0 +1,14 @@
+@host = http://localhost:5075
+
+POST {{host}}/api/demo-requests
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "jobTitle": "Planning Manager",
+  "email": "test@example.com",
+  "company": "Test Factory",
+  "sector": "food"
+}
+
+###

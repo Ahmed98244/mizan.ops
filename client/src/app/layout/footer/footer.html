@@ -1,0 +1,42 @@
+@let f = t().footer;
+<footer id="about">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-mark"><i class="ti ti-scale" aria-hidden="true"></i></span>
+          <span><span class="en" lang="en">mizan.ops</span><small lang="ar">ميزان</small></span>
+        </a>
+        <p class="about">{{ f.about }}</p>
+        <div class="social">
+          <a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="ti ti-brand-x" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      @for (col of f.columns; track $index) {
+        <div>
+          <h5>{{ col.title }}</h5>
+          <ul>
+            @for (link of col.links; track $index) {
+              <li>{{ link }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <div>
+        <h5>{{ f.contactTitle }}</h5>
+        <ul>
+          <li>{{ f.location }}</li>
+          <li><a href="#demo" class="contact">{{ f.bookDemo }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copy">
+      <span>© {{ year }} <span lang="en">mizan.ops</span> — {{ f.rights }}</span>
+      <span>{{ f.legal }}</span>
+    </div>
+  </div>
+</footer>

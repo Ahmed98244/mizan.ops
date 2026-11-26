@@ -1,0 +1,45 @@
+.cta {
+  position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center;
+  /* clip (not hidden): trims the glow without making the box scrollable, so focus can't shift the form sideways */
+  padding: 70px 60px; border-radius: 32px; overflow: clip;
+  background: var(--cta-bg); border: 1px solid color-mix(in srgb, var(--a1) 28%, transparent);
+}
+.cta::after {
+  content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; top: -150px; inset-inline-end: -100px;
+  background: var(--a1); filter: blur(140px); opacity: 0.2; pointer-events: none;
+}
+.copy { position: relative; z-index: 1; }
+h2 { font-size: 40px; }
+.copy p { color: var(--cta-muted); font-size: 17px; }
+
+.panel {
+  position: relative; z-index: 1; display: grid; gap: 12px; padding: 26px; border-radius: 20px;
+  background: var(--panel-bg); backdrop-filter: blur(12px); border: 1px solid var(--line2);
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.field { display: grid; gap: 4px; }
+input, select {
+  width: 100%; padding: 14px 16px; border-radius: 12px; font-family: inherit; font-size: 15px;
+  border: 1px solid var(--line2); background: var(--soft); color: var(--text); transition: border-color 0.2s;
+}
+input::placeholder { color: var(--dim); }
+/* The email field is always typed left-to-right; on the Arabic page keep its placeholder on the right */
+:host-context([dir='rtl']) input[dir='ltr']::placeholder { text-align: right; }
+select.placeholder { color: var(--dim); }
+input:focus, select:focus { outline: none; border-color: var(--a2); }
+.invalid { border-color: var(--danger); }
+.err { color: var(--danger); font-size: 13px; }
+.panel .btn { justify-content: center; }
+
+.success { justify-items: center; text-align: center; padding: 40px 26px; }
+.success i { font-size: 52px; color: var(--a1); }
+.success h3 { font-size: 22px; }
+.success p { color: var(--cta-muted); margin-bottom: 8px; }
+
+@media (max-width: 960px) {
+  .cta { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+  h2 { font-size: 30px; }
+}
+@media (max-width: 600px) {
+  .two { grid-template-columns: 1fr; }
+}

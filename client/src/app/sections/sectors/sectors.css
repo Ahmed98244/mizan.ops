@@ -1,0 +1,16 @@
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.sector {
+  display: flex; gap: 16px; align-items: center; padding: 22px; border-radius: 16px;
+  background: var(--card); border: 1px solid var(--line);
+  transition: border-color 0.3s, opacity 1s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sector:hover { border-color: color-mix(in srgb, var(--a2) 45%, transparent); }
+i {
+  flex-shrink: 0; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  font-size: 28px; color: var(--a2); background: color-mix(in srgb, var(--a2) 9%, transparent);
+}
+h3 { font-size: 17px; }
+p { font-size: 14px; color: var(--muted); }
+
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,29 @@
+@let p = t().problem;
+<section>
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ p.eyebrow }}</span>
+      <h2>{{ p.titleLine1 }}<br />{{ p.titleLine2 }}</h2>
+      <p>{{ p.text }}</p>
+    </div>
+
+    <div class="cards">
+      <div class="card bad" appReveal>
+        <h3><i class="ti ti-alert-triangle" aria-hidden="true"></i> {{ p.beforeTitle }}</h3>
+        <ul>
+          @for (item of p.before; track $index) {
+            <li><i class="ti ti-x" aria-hidden="true"></i> {{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div class="card good" appReveal [revealDelay]="120">
+        <h3><i class="ti ti-sparkles" aria-hidden="true"></i> {{ p.afterTitle }}</h3>
+        <ul>
+          @for (item of p.after; track $index) {
+            <li><i class="ti ti-check" aria-hidden="true"></i> {{ item }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+@let h = t().hero;
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div appReveal>
+      <span class="pill"><b>{{ h.badge }}</b> {{ h.pill }}</span>
+      <h1>{{ h.titleLine1 }}<br /><span class="grad-text">{{ h.titleAccent }}</span></h1>
+      <p class="lead">{{ h.lead }}</p>
+      <div class="hero-cta">
+        <a href="#demo" class="btn btn-primary">{{ h.ctaPrimary }} <i class="ti ti-arrow-left dir-icon" aria-hidden="true"></i></a>
+        <a href="#how" class="btn btn-ghost"><i class="ti ti-player-play" aria-hidden="true"></i> {{ h.ctaSecondary }}</a>
+      </div>
+      <div class="hero-meta">
+        @for (item of h.highlights; track $index) {
+          <span><i class="ti ti-circle-check" aria-hidden="true"></i> {{ item }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="mock" appReveal [revealDelay]="150" aria-hidden="true">
+      <div class="mock-card">
+        <div class="mock-top">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="mock-title">{{ h.mock.title }}</span>
+          <span class="live">{{ h.mock.live }}</span>
+        </div>
+
+        <div class="kpis">
+          @for (label of h.mock.kpis; track $index) {
+            <div class="kpi">
+              <small>{{ label }}</small>
+              <div class="{{ kpis[$index].tone }}">{{ kpis[$index].value }}</div>
+            </div>
+          }
+        </div>
+
+        <div class="gantt">
+          <div class="gantt-head">
+            @for (day of h.mock.days; track $index) {
+              <span>{{ day }}</span>
+            }
+          </div>
+          @for (bars of ganttRows; track $index; let r = $index) {
+            <div class="row">
+              <span class="row-label">{{ h.mock.rows[r] }}</span>
+              <div class="track">
+                @for (bar of bars; track $index) {
+                  <div
+                    class="bar c{{ bar.color }}"
+                    [style.inset-inline-start.%]="bar.start"
+                    [style.width.%]="bar.width"
+                    [style.animationDelay.ms]="(r + $index) * 120"
+                  ></div>
+                }
+                @if (r === 0) {
+                  <div class="now"></div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="float f1">
+        <i class="ti ti-trending-down"></i>
+        <div><b><span dir="ltr">−18%</span> {{ h.mock.float1 }}</b><small>{{ h.mock.float1Sub }}</small></div>
+      </div>
+      <div class="float f2">
+        <i class="ti ti-bolt"></i>
+        <div><b>{{ h.mock.float2 }}</b><small>{{ h.mock.float2Sub }}</small></div>
+      </div>
+    </div>
+  </div>
+</header>

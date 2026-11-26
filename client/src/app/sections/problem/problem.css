@@ -1,0 +1,17 @@
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { border-radius: 20px; padding: 34px; border: 1px solid var(--line); }
+.bad { background: linear-gradient(160deg, color-mix(in srgb, var(--danger) 7%, transparent), transparent 60%); }
+.good {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--a1) 9%, transparent), transparent 60%);
+  border-color: color-mix(in srgb, var(--a1) 28%, transparent);
+}
+h3 { font-size: 22px; margin-bottom: 18px; display: flex; gap: 10px; align-items: center; }
+ul { list-style: none; display: grid; gap: 12px; color: var(--muted); }
+li { display: flex; gap: 10px; align-items: baseline; }
+.bad i { color: var(--danger); }
+.good i { color: var(--a1); }
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 26px; }
+}

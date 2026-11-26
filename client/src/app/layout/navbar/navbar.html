@@ -1,0 +1,51 @@
+@let n = t().nav;
+<nav>
+  <div class="wrap bar">
+    <a href="#" class="logo" [attr.aria-label]="'mizan.ops — ' + n.home">
+      <span class="logo-mark"><i class="ti ti-scale" aria-hidden="true"></i></span>
+      <span><span class="en" lang="en">mizan.ops</span><small lang="ar">ميزان</small></span>
+    </a>
+
+    <div class="links" [class.open]="menuOpen()">
+      @for (label of n.links; track $index) {
+        <a [href]="hrefs[$index]" (click)="menuOpen.set(false)">{{ label }}</a>
+      }
+    </div>
+
+    <div class="actions">
+      <button
+        type="button"
+        class="icon-btn lang-btn"
+        (click)="language.toggle()"
+        [attr.lang]="n.langTarget"
+        [attr.aria-label]="n.langLabel"
+        [title]="n.langLabel"
+      >
+        {{ n.langButton }}
+      </button>
+
+      @let isDark = themes.theme() === 'dark';
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="themes.toggle()"
+        [attr.aria-label]="isDark ? n.toLight : n.toDark"
+        [title]="isDark ? n.lightTitle : n.darkTitle"
+      >
+        <i class="ti" [class.ti-sun]="isDark" [class.ti-moon]="!isDark" aria-hidden="true"></i>
+      </button>
+
+      <a href="#demo" class="btn btn-primary cta">{{ n.cta }}</a>
+
+      <button
+        type="button"
+        class="icon-btn menu-btn"
+        (click)="menuOpen.update((open) => !open)"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="n.menu"
+      >
+        <i class="ti" [class.ti-menu-2]="!menuOpen()" [class.ti-x]="menuOpen()" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</nav>

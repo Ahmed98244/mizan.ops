@@ -1,0 +1,19 @@
+@let h = t().how;
+<section id="how">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ h.eyebrow }}</span>
+      <h2>{{ h.title }}</h2>
+    </div>
+
+    <ol class="steps">
+      @for (step of h.steps; track $index; let i = $index) {
+        <li class="step" appReveal [revealDelay]="i * 120">
+          <div class="num"><i class="ti {{ icons[i] }}" aria-hidden="true"></i></div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

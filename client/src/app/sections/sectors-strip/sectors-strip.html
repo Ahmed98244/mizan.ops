@@ -1,0 +1,10 @@
+<div class="strip">
+  <p>{{ t().strip.text }}</p>
+  <div class="viewport" aria-hidden="true">
+    <div class="marquee en">
+      @for (item of loop; track $index) {
+        <span><i class="ti {{ item.icon }}"></i>{{ item.label }}</span>
+      }
+    </div>
+  </div>
+</div>

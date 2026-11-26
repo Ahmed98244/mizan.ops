@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>mizan.ops | ميزان — ذكاء القرار للمصانع</title>
+  <meta name="description" content="ميزان منصة ذكاء القرار للمصانع: جدولة الإنتاج، تخطيط المخزون، التوزيع، والتنبؤ بالطلب باستخدام بحوث العمليات والذكاء الاصطناعي.">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060912">
+  <script>
+    // Apply the saved language and theme before the page paints, to avoid a flash.
+    (function () {
+      var theme, lang;
+      try { theme = localStorage.getItem('mizan-theme'); lang = localStorage.getItem('mizan-lang'); } catch (e) {}
+      if (lang === 'en') {
+        document.documentElement.setAttribute('lang', 'en');
+        document.documentElement.setAttribute('dir', 'ltr');
+      }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f8fc' : '#060912');
+    })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

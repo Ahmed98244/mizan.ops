@@ -1,0 +1,18 @@
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+.steps::before {
+  content: ''; position: absolute; top: 34px; right: 16%; left: 16%; height: 2px; opacity: 0.5;
+  background: linear-gradient(90deg, transparent, var(--a2), var(--a1), transparent);
+}
+.step { text-align: center; position: relative; }
+.num {
+  width: 68px; height: 68px; margin: 0 auto 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 26px; color: var(--a1); background: var(--bg); border: 1px solid var(--line2);
+  box-shadow: 0 0 0 8px var(--bg), 0 0 40px -6px color-mix(in srgb, var(--a1) 50%, transparent);
+}
+h3 { font-size: 20px; margin-bottom: 8px; }
+p { color: var(--muted); max-width: 300px; margin: auto; }
+
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; gap: 40px; }
+  .steps::before { display: none; }
+}

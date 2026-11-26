@@ -1,0 +1,21 @@
+@let m = t().modules;
+<section id="product">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ m.eyebrow }}</span>
+      <h2>{{ m.titleStart }} <span class="grad-text">{{ m.titleAccent }}</span></h2>
+      <p>{{ m.text }}</p>
+    </div>
+
+    <div class="grid">
+      @for (item of m.items; track $index; let i = $index) {
+        <article class="mod {{ meta[i].tone }}" appReveal [revealDelay]="i * 80">
+          <div class="ic"><i class="ti {{ meta[i].icon }}" aria-hidden="true"></i></div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+          <span class="tag en" lang="en">{{ meta[i].tag }}</span>
+        </article>
+      }
+    </div>
+  </div>
+</section>

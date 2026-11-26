@@ -1,0 +1,18 @@
+@let s = t().stats;
+<section id="results">
+  <div class="wrap">
+    <div class="section-head" appReveal>
+      <span class="eyebrow">{{ s.eyebrow }}</span>
+      <h2>{{ s.title }}</h2>
+    </div>
+
+    <div class="stats" appReveal>
+      @for (label of s.labels; track $index; let i = $index) {
+        <div class="stat">
+          <div class="value grad-text en" [appCountUp]="values[i]" suffix="%"></div>
+          <p>{{ label }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
