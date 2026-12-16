@@ -43,3 +43,8 @@ input:focus, select:focus { outline: none; border-color: var(--a2); }
 @media (max-width: 600px) {
   .two { grid-template-columns: 1fr; }
 }
+
+.wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; padding: 10px 14px;
+  border-radius: 12px; color: #25d366; font-weight: 600; text-decoration: none; border: 1px solid rgba(37, 211, 102, .35); }
+.wa:hover { background: rgba(37, 211, 102, .08); }
+.wa i { font-size: 20px; }

@@ -72,6 +72,10 @@
               {{ d.submit }} <i class="ti ti-arrow-left dir-icon" aria-hidden="true"></i>
             }
           </button>
+
+          <a class="wa" [href]="whatsappUrl + '?text=' + d.whatsappText" target="_blank" rel="noopener">
+            <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> {{ d.whatsapp }}
+          </a>
         </form>
       }
     </div>

@@ -151,6 +151,8 @@ export const en: Translation = {
     successTitle: 'Request received',
     successText: 'Our team will contact you within one business day to schedule your demo.',
     again: 'Send another request',
+    whatsapp: 'Or message us on WhatsApp',
+    whatsappText: 'Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20mizan.ops%20and%20book%20a%20demo.',
   },
 
   footer: {

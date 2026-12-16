@@ -23,6 +23,9 @@ export class DemoCta {
   protected readonly errorKind = signal<'rateLimit' | 'generic'>('generic');
 
   // Stored values sent to the API; labels come from demo.sectors (same order).
+  // WhatsApp shortcut for visitors who prefer to talk right away.
+  protected readonly whatsappUrl = 'https://wa.me/966546057561';
+
   protected readonly sectorValues = ['food', 'chemicals', 'plastics', 'pharma', 'metals', 'other'];
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
@@ -60,8 +63,8 @@ export class DemoCta {
           this.form.reset();
           this.status.set('sent');
         },
-        error: (err: HttpErrorResponse) => {
-          this.errorKind.set(err.status === 429 ? 'rateLimit' : 'generic');
+        error: (err: unknown) => {
+          this.errorKind.set(err instanceof HttpErrorResponse && err.status === 429 ? 'rateLimit' : 'generic');
           this.status.set('error');
         },
       });
