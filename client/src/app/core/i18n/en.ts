@@ -23,8 +23,6 @@ export const en: Translation = {
   },
 
   hero: {
-    badge: 'New',
-    pill: 'AI-powered optimization engine',
     titleLine1: 'Every decision in your factory,',
     titleAccent: 'precisely weighed.',
     lead: 'Mizan turns your production, inventory, and demand data into optimal operating plans in minutes — scheduling, inventory, distribution, and what-if scenarios in one platform.',
