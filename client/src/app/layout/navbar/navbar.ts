@@ -1,9 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { LanguageService } from '../../core/i18n/language.service';
 import { ThemeService } from '../../core/theme.service';
+import { LogoMark } from '../../shared/logo-mark';
 
 @Component({
   selector: 'app-navbar',
+  imports: [LogoMark],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
