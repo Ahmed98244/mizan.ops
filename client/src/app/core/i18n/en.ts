@@ -30,7 +30,7 @@ export const en: Translation = {
     lead: 'Mizan turns your production, inventory, and demand data into optimal operating plans in minutes — scheduling, inventory, distribution, and what-if scenarios in one platform.',
     ctaPrimary: 'Book a demo',
     ctaSecondary: 'See how it works',
-    highlights: ['Connects to any ERP', 'Results from the first month', 'Data hosted in Saudi Arabia'],
+    highlights: ['Starts from an Excel file', 'A trial on your own data', 'Your data stays confidential'],
     mock: {
       title: 'Production plan — Week 48',
       live: 'Just optimized',
@@ -86,7 +86,7 @@ export const en: Translation = {
     eyebrow: 'How it works',
     title: 'From data to decision in 3 steps',
     steps: [
-      { title: 'We connect your data', text: 'From your ERP, databases, or even Excel files — without disrupting your operations.' },
+      { title: 'We start with your data', text: 'From Excel files you export from your current system — without disrupting your operations.' },
       { title: 'The engine optimizes', text: 'Operations research and AI models balance thousands of constraints to find the optimal plan.' },
       { title: 'You approve', text: 'Review the plan on a clear dashboard, adjust it, and approve it in one click.' },
     ],
