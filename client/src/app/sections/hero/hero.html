@@ -6,8 +6,8 @@
       <h1>{{ h.titleLine1 }}<br /><span class="grad-text">{{ h.titleAccent }}</span></h1>
       <p class="lead">{{ h.lead }}</p>
       <div class="hero-cta">
-        <a href="#demo" class="btn btn-primary">{{ h.ctaPrimary }} <i class="ti ti-arrow-left dir-icon" aria-hidden="true"></i></a>
-        <button type="button" class="btn btn-ghost" aria-haspopup="dialog" (click)="video.open()"><i class="ti ti-player-play" aria-hidden="true"></i> {{ h.ctaSecondary }}</button>
+        <a href="#demo" class="btn btn-primary">{{ h.ctaPrimary }} <i class="ti ti-arrow-left dir-icon go-arrow" aria-hidden="true"></i></a>
+        <button type="button" class="btn btn-ghost" aria-haspopup="dialog" (click)="video.open()"><i class="ti ti-player-play play-mark" aria-hidden="true"></i> {{ h.ctaSecondary }}</button>
       </div>
       <div class="hero-meta">
         @for (item of h.highlights; track $index) {

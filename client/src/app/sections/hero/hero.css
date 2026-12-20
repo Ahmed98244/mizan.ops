@@ -70,3 +70,14 @@ h1:lang(en) { font-size: 52px; line-height: 1.12; letter-spacing: -0.02em; }
   h1, h1:lang(en) { font-size: 38px; }
   .f1 { inset-inline-start: 0; } .f2 { inset-inline-end: 0; }
 }
+
+/* button icons: the arrow nudges forward (translate, because dir-icon uses transform), the play mark beats with a ripple */
+.go-arrow { display: inline-block; animation: nudge 1.5s ease-in-out infinite; }
+.play-mark { position: relative; display: inline-block; animation: beat 1.8s ease-in-out infinite; }
+.play-mark::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--a1);
+  animation: ripple 1.8s ease-out infinite; pointer-events: none;
+}
+@keyframes nudge { 50% { translate: calc(var(--dir-sign) * -7px) 0; } }
+@keyframes beat { 50% { scale: 1.18; } }
+@keyframes ripple { from { scale: 0.6; opacity: 0.8; } 80%, to { scale: 1.7; opacity: 0; } }
