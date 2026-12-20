@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { LanguageService } from '../../core/i18n/language.service';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { VideoDialog } from '../../shared/video-dialog';
 
 interface GanttBar { start: number; width: number; color: 1 | 2 | 3 | 4; }
 
 @Component({
   selector: 'app-hero',
-  imports: [RevealDirective],
+  imports: [RevealDirective, VideoDialog],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
 })

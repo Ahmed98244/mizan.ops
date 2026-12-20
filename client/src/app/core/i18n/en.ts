@@ -30,6 +30,8 @@ export const en: Translation = {
     lead: 'Mizan turns your production, inventory, and demand data into optimal operating plans in minutes — scheduling, inventory, distribution, and what-if scenarios in one platform.',
     ctaPrimary: 'Book a demo',
     ctaSecondary: 'See how it works',
+    videoLabel: 'Mizan intro video',
+    videoClose: 'Close video',
     highlights: ['Starts from an Excel file', 'A trial on your own data', 'Your data stays confidential'],
     mock: {
       title: 'Production plan — Week 48',
