@@ -23,7 +23,7 @@ describe('App', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(page.querySelector('h1')?.textContent).toContain('كل قرار في مصنعك');
-    for (const id of ['product', 'how', 'results', 'sectors', 'demo', 'about']) {
+    for (const id of ['product', 'engines', 'how', 'results', 'sectors', 'demo', 'about']) {
       expect(page.querySelector(`#${id}`), `section #${id}`).toBeTruthy();
     }
   });

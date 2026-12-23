@@ -15,8 +15,8 @@ import { RevealDirective } from '../../shared/reveal.directive';
           <p>{{ i.text }}</p>
         </div>
         <ul class="list" appReveal>
-          @for (system of systems; track system) {
-            <li class="en" lang="en">{{ system }}</li>
+          @for (system of systems; track system; let n = $index) {
+            <li><b class="en" lang="en">{{ system }}</b><small>{{ i.notes[n] }}</small></li>
           }
         </ul>
       </div>
@@ -26,11 +26,15 @@ import { RevealDirective } from '../../shared/reveal.directive';
     .list { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     li {
       padding: 14px 26px; border-radius: 14px; border: 1px solid var(--line2); background: var(--card);
-      font-weight: 700; font-size: 17px; color: var(--chip-text);
+      text-align: center;
     }
+    b { display: block; font-size: 19px; color: var(--chip-text); }
+    small { color: var(--muted); font-size: 14px; }
   `,
 })
 export class Integrations {
   protected readonly t = inject(LanguageService).t;
-  protected readonly systems = ['SAP', 'Oracle', 'Microsoft Dynamics', 'Odoo', 'SQL Server', 'PostgreSQL', 'Excel', 'REST API'];
+
+  // Only what works today. Same order as integrations.notes in the translation files.
+  protected readonly systems = ['Excel', 'Odoo'];
 }

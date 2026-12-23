@@ -9,7 +9,7 @@ export const en: Translation = {
   },
 
   nav: {
-    links: ['Product', 'How it works', 'Industries', 'Results', 'About'],
+    links: ['Product', 'How it works', 'Industries', 'In numbers', 'About'],
     cta: 'Book a demo',
     home: 'Home',
     menu: 'Menu',
@@ -72,7 +72,7 @@ export const en: Translation = {
   modules: {
     eyebrow: 'The platform',
     titleStart: 'Four modules.',
-    titleAccent: 'One engine.',
+    titleAccent: 'One plan.',
     text: "Start with the module that matters most to your factory, and add the rest when you're ready.",
     items: [
       { title: 'Production scheduling', text: 'Sequence work orders across lines and machines while minimizing changeovers and delays.' },
@@ -82,20 +82,63 @@ export const en: Translation = {
     ],
   },
 
+  engines: {
+    eyebrow: 'The engines',
+    titleAccent: '14 engines',
+    titleEnd: 'for your factory',
+    text: 'Each engine solves one specific problem on your factory\'s own numbers. Start with what you need and add the rest when you\'re ready.',
+    groups: [
+      {
+        title: 'Production',
+        items: [
+          { title: 'Production & capacity planning', text: 'Where the bottleneck is, and when overtime is worth its cost' },
+          { title: 'Run sequencing', text: 'The best product order on each line, with the least changeover time' },
+          { title: 'Production campaigns', text: 'Group similar products to cut cleaning and changeovers' },
+          { title: 'Maintenance', text: 'Maintenance slots that protect your deliveries' },
+          { title: 'Rescheduling', text: 'A line went down or a rush order came in? A new plan with the fewest changes' },
+        ],
+      },
+      {
+        title: 'Inventory & materials',
+        items: [
+          { title: 'Inventory planning', text: 'How much to make and when, at the lowest storage and changeover cost' },
+          { title: 'Batch sizes', text: 'Runs in full batches, and the materials they need each week' },
+          { title: 'Purchasing & suppliers', text: 'What to buy, from which supplier, and when' },
+          { title: 'Short shelf life', text: 'Products that reach your customer with enough days left' },
+          { title: 'Quality & release', text: 'Scrap and release time counted before you promise a delivery' },
+        ],
+      },
+      {
+        title: 'Distribution',
+        items: [
+          { title: 'Multiple plants', text: 'Which plant makes what for which destination' },
+          { title: 'Distribution & trucks', text: 'Which warehouse serves each city, and with how many trucks' },
+        ],
+      },
+      {
+        title: 'Demand & electricity',
+        items: [
+          { title: 'Demand forecasting', text: 'Forecasts that account for Ramadan, Eid, and seasons' },
+          { title: 'Electricity savings', text: 'Run loads in cheaper hours if your tariff varies' },
+        ],
+      },
+    ],
+  },
+
   how: {
     eyebrow: 'How it works',
     title: 'From data to decision in 3 steps',
     steps: [
       { title: 'We start with your data', text: 'From Excel files you export from your current system — without disrupting your operations.' },
       { title: 'The engine optimizes', text: 'Operations research and AI models balance thousands of constraints to find the optimal plan.' },
-      { title: 'You approve', text: 'Review the plan on a clear dashboard, adjust it, and approve it in one click.' },
+      { title: 'You approve', text: 'Mizan explains the reason behind every decision. Try your own priorities, see their impact, then approve in one click.' },
     ],
   },
 
   stats: {
-    eyebrow: 'Impact',
-    title: 'Numbers your board will understand',
-    labels: ['Lower inventory costs', 'Higher line utilization', 'Faster plan preparation', 'On-time delivery'],
+    eyebrow: 'In numbers',
+    title: 'A simple start for your factory',
+    labels: ['engines in one platform', 'Excel file is enough to start', 'systems you need to replace', 'days to try it on your own data'],
   },
 
   sectors: {
@@ -114,7 +157,8 @@ export const en: Translation = {
   integrations: {
     eyebrow: 'Integrations',
     title: 'Works with the systems you already have',
-    text: 'No need to replace anything — Mizan reads from your sources and sends the plan back to them.',
+    text: 'No need to replace anything. Upload an Excel file exported from your current system, or connect Odoo directly. You download the plan as an Excel file.',
+    notes: ['A file from any system that exports Excel', 'Direct, read-only connection'],
   },
 
   // Lord Kelvin, lecture "Electrical Units of Measurement" (1883).

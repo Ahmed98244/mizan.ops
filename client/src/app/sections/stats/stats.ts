@@ -12,7 +12,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 export class Stats {
   protected readonly t = inject(LanguageService).t;
 
-  // Placeholder figures: replace with real results from the first customers before launch.
+  // Facts about the platform, not customer results: add those once a real customer has them.
   // Same order as stats.labels in the translation files.
-  protected readonly values = [18, 12, 95, 99];
+  protected readonly values = [14, 1, 0, 30];
 }

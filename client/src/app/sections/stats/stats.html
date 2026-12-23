@@ -9,7 +9,7 @@
     <div class="stats" appReveal>
       @for (label of s.labels; track $index; let i = $index) {
         <div class="stat">
-          <div class="value grad-text en" [appCountUp]="values[i]" suffix="%"></div>
+          <div class="value grad-text en" [appCountUp]="values[i]" suffix=""></div>
           <p>{{ label }}</p>
         </div>
       }
