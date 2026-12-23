@@ -203,7 +203,7 @@ export const en: Translation = {
     about: 'The decision-intelligence platform for manufacturers in Saudi Arabia and the Gulf. We balance cost, capacity, and service — in the language of mathematics.',
     columns: [
       { title: 'Product', links: ['Production scheduling', 'Inventory planning', 'Distribution', 'Forecasting'] },
-      { title: 'Company', links: ['About us', 'Success stories', 'Careers', 'Contact us'] },
+      { title: 'Company', links: ['About us', 'Careers', 'Contact us'] },
     ],
     contactTitle: 'Contact',
     location: 'Riyadh, Saudi Arabia',
