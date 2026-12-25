@@ -25,7 +25,7 @@ export const en: Translation = {
   hero: {
     titleLine1: 'Every decision in your factory,',
     titleAccent: 'precisely weighed.',
-    lead: 'Mizan turns your production, inventory, and demand data into optimal operating plans in minutes — scheduling, inventory, distribution, and what-if scenarios in one platform.',
+    lead: 'Built on Operations Research, the science large companies use to make decisions, mizan.ops turns production, inventory and demand data into operating plans in minutes.',
     ctaPrimary: 'Book a demo',
     ctaSecondary: 'See how it works',
     videoLabel: 'Mizan intro video',
@@ -37,8 +37,8 @@ export const en: Translation = {
       kpis: ['Line utilization', 'On-time orders', 'Cost savings'],
       days: ['Sat', 'Sun', 'Mon', 'Tue'],
       rows: ['Line 1', 'Line 2', 'Line 3', 'Packing', 'Warehouse'],
-      float1: 'idle inventory',
-      float1Sub: 'vs. manual planning',
+      float1: 'Line setup cost',
+      float1Sub: 'Sample dairy plant vs a simple weekly plan',
       float2: '4 minutes',
       float2Sub: 'instead of 2 days',
     },
@@ -76,7 +76,7 @@ export const en: Translation = {
     text: "Start with the module that matters most to your factory, and add the rest when you're ready.",
     items: [
       { title: 'Production scheduling', text: 'Sequence work orders across lines and machines while minimizing changeovers and delays.' },
-      { title: 'Inventory planning', text: 'Optimal lot sizes and reorder points that free up working capital without stockouts.' },
+      { title: 'Inventory planning', text: 'Lot sizes that balance setup cost against holding cost, with safety stock taken into account.' },
       { title: 'Distribution & supply', text: 'The lowest-cost way to move products between plants, warehouses, and customers.' },
       { title: 'Forecasting & scenarios', text: 'Forecast demand with AI and compare what-if plans before you commit.' },
     ],
